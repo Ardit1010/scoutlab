@@ -1,0 +1,21 @@
+# Backend
+backend/target/
+backend/data/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Cles personnelles
+backend/secrets.properties
+
+# Divers
+.env
+*.log
+.idea/
+.vscode/
+.claude/settings.local.json
+
+# Site React copie dans le backend au moment du build Docker
+backend/src/main/resources/static/*
+

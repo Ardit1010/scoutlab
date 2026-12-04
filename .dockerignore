@@ -1,0 +1,9 @@
+**/node_modules
+frontend/dist
+backend/target
+backend/data
+backend/secrets.properties
+**/*.log
+.git
+.idea
+.vscode

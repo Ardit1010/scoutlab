@@ -1,0 +1,27 @@
+# Mise a jour nocturne de la version en ligne.
+# L'hebergement gratuit (Render) s'endort apres 15 min sans visite : sa tache de nuit ne peut pas
+# se lancer seule. GitHub reveille l'app et declenche l'import des nouveaux matchs chaque nuit.
+# Secrets a creer dans GitHub (Settings > Secrets and variables > Actions) : SCOUTLAB_URL, ADMIN_TOKEN
+name: Mise a jour nocturne
+
+on:
+  schedule:
+    - cron: "0 3 * * *" # 3h UTC = 4h/5h en Suisse
+  workflow_dispatch: {}   # bouton "Run workflow" pour lancer a la main
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Reveiller l'app
+        run: |
+          for i in 1 2 3 4 5 6; do
+            curl -fsS --max-time 60 "${{ secrets.SCOUTLAB_URL }}/api/meta" > /dev/null && break
+            sleep 20
+          done
+      - name: Importer les nouveaux matchs
+        run: |
+          curl -fsS --max-time 3000 -X POST \
+            -H "X-Admin-Token: ${{ secrets.ADMIN_TOKEN }}" \
+            "${{ secrets.SCOUTLAB_URL }}/api/admin/update"
