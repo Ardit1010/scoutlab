@@ -151,6 +151,9 @@ public class DataCopyRunner implements CommandLineRunner {
     /** Apres insertion d'identifiants explicites, les prochains identifiants generes doivent suivre. */
     private static void resetIdentities(Connection dst, List<String> tables) throws SQLException {
         for (String t : tables) {
+            try (ResultSet cols = dst.getMetaData().getColumns(null, "public", t, "id")) {
+                if (!cols.next()) continue; // table sans colonne id (ex. app_setting)
+            }
             try (Statement st = dst.createStatement();
                  ResultSet rs = st.executeQuery("select pg_get_serial_sequence('" + t + "', 'id')")) {
                 if (!rs.next() || rs.getString(1) == null) continue;
