@@ -5,8 +5,9 @@
 name: Mise a jour nocturne
 
 on:
-  schedule:
-    - cron: "0 3 * * *" # 3h UTC = 4h/5h en Suisse
+  # Mise a jour automatique desactivee (site en pause). Pour la reactiver, remettre :
+  # schedule:
+  #   - cron: "0 3 * * *" # 3h UTC = 4h/5h en Suisse
   workflow_dispatch: {}   # bouton "Run workflow" pour lancer a la main
 
 jobs:
